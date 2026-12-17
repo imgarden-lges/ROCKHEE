@@ -553,11 +553,20 @@
     // 2. 전역 상태 및 환경 설정
     // =========================================================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'practice-room-sheet';
-    let firebaseConfig = null;
+    let firebaseConfig = {
+      apiKey: "AIzaSyCFWYXayMMbKaUFSM0igNoXNEXsZzKZDh4",
+      authDomain: "rockhee-87800.firebaseapp.com",
+      projectId: "rockhee-87800",
+      storageBucket: "rockhee-87800.firebasestorage.app",
+      messagingSenderId: "182268185847",
+      appId: "1:182268185847:web:2f8a562e8c8c5612ef17f2"
+    };
     try {
-      firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+      if (typeof __firebase_config !== 'undefined') {
+        firebaseConfig = JSON.parse(__firebase_config);
+      }
     } catch (e) {
-      firebaseConfig = null;
+      // 기본 내장 firebaseConfig 유지
     }
 
     let db = null;
